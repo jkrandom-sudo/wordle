@@ -128,6 +128,9 @@ class WordleGame:
         if self.game_over:
             raise ValueError("游戏已结束，无法继续猜测")
 
+        if not word or not word.strip():
+            raise ValueError("请输入一个5个字母的单词")
+
         if len(word) != self.word_length:
             raise ValueError(f"单词长度必须为{self.word_length}个字母")
 
